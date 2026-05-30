@@ -1,0 +1,127 @@
+class MathUtils {
+    // meth ASM
+    int asmAdd(int a, int b) asm(
+        "LOAD -3(LB), R2
+        LOAD -4(LB), R3
+        ADD R3, R2
+        LOAD R2, R0
+        RTS"
+    );
+}
+
+class Animal {
+    protected int legs; // protected en visibilité
+    
+    void setLegs(int legs) {
+        // test this
+        this.legs = legs;
+    }
+
+    int getLegs() {
+        // return
+        return this.legs;
+    }
+}
+
+class Dog extends Animal {
+    // Champ spécifique
+    boolean isHappy;
+
+    void setHappy(boolean v) {
+        this.isHappy = v;
+    }
+
+    // Meth avec champ hérité
+    void bark() {
+        if (this.isHappy) {
+            println("Wouf! Je suis content et j'ai ", legs, " pattes.");
+        } else {
+            println("Grrr...");
+        }
+    }
+}
+
+class Cat extends Animal {
+    void meow() {
+        println("Miaou");
+    }
+}
+
+// Main
+{
+    // Sans Objet : Variables et Arithmétique
+    int x = 5;
+    int y = 2;
+    float f = 0.0;
+    boolean condition = true;
+    MathUtils m = new MathUtils();
+    Animal a = new Animal();
+    Dog d = new Dog();
+    Animal polyDoc = new Dog(); // Polym : déclaré Animal, instancié Dog
+    Animal nullRef = null;
+    
+    println("Test le sansObjet");
+    
+    // Division entière vs flottante + Cast implicite
+    f = x / y; 
+    println("5 / 2 entier = ", f); // affiche 2.0
+    
+    f = (float)(x) / (float)(y); // cast explicite
+    println("5.0 / 2.0 flottant = ", f); // affiche 2.5
+
+    // Boucle While & If
+    println("Compte à rebours :");
+    while (x > 0) {
+        if (x % 2 == 0) {
+            println(x, " (pair)");
+        } else {
+            println(x, " (impair)");
+        }
+        x = x - 1;
+    }
+
+    // AvecObjet
+    println("");
+    println("Test le avecObjet");
+
+    
+
+    // Test ASM
+    println("Test ASM (10 + 32) = ", m.asmAdd(10, 32));
+
+    // Test this & Champs
+    d.setLegs(4);
+    d.setHappy(true);
+    d.bark();
+
+    // Test Instance of et cast
+    println("");
+    println("Test Instanceof & Cast");
+
+    // Cas Vrai
+    if (polyDoc instanceof Dog) {
+        println("polyDog est bien un Dog (instanceof OK)");
+        // Test Cast (Downcast sécurisé)
+        d = (Dog)(polyDoc);
+        d.setHappy(false);
+        d.bark(); // Doit afficher Grrr
+    } else {
+        println("Erreur : instanceof a échoué");
+    }
+
+    // Cas Faux
+    if (a instanceof Dog) {
+        println("Erreur : un Animal générique n'est pas un Dog");
+    } else {
+        println("Animal n'est pas un Dog (instanceof OK)");
+    }
+
+    // Cas Null
+    if (nullRef instanceof Animal) {
+        println("Erreur : null est instance de Animal");
+    } else {
+        println("null n'est pas instance de Animal (instanceof OK)");
+    }
+
+    println("Fin test");
+}

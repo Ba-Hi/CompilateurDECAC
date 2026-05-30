@@ -1,0 +1,9 @@
+// Description :
+//    if incomplete
+//
+// Resultats :
+//    Erreur syntaxique
+//    Ligne 8 : no viable alternative at input 'if'
+
+if (true) {
+    int a = 5;

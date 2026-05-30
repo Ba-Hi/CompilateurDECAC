@@ -1,0 +1,10 @@
+// Description :
+//    while incomplete
+//
+// Resultats :
+//    Erreur syntaxique
+//    Ligne 8 : no viable alternative at input 'while'
+
+while () {
+    int x = 0;
+}

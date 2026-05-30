@@ -1,0 +1,41 @@
+package fr.ensimag.deca.tree;
+
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.SEQ;
+/**
+ *
+ * @author gl42
+ * @date 01/01/2026
+ */
+public class Equals extends AbstractOpExactCmp {
+
+    public Equals(AbstractExpr leftOperand, AbstractExpr rightOperand) {
+        super(leftOperand, rightOperand);
+    }
+
+
+    @Override
+    protected String getOperatorName() {
+        return "==";
+    }
+
+    @Override
+    protected void codeGenSet(DecacCompiler compiler, GPRegister target){
+        compiler.addInstruction(new SEQ(target));
+    }
+
+    @Override
+    public int getPriorite() { return 50; }
+
+    @Override
+    protected void emitIfCmpTrue(DecacCompiler compiler, String trueLabel) {
+        compiler.getByteManager().emitIfCmp("eq", trueLabel);
+    }
+
+    @Override
+    protected void codeGenByteExpr(DecacCompiler compiler) {
+        System.out.println("codeGenByteExpr Equals");
+        super.codeGenByteExpr(compiler);
+    }
+}

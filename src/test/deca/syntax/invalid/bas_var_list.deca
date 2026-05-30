@@ -1,0 +1,8 @@
+// Description :
+//    Liste de variable avec missing variable.
+//
+// Resultats :
+//    Erreur syntaxique
+//    Ligne 8 : no viable alternative at input 'int'
+
+int a, , b;

@@ -1,0 +1,143 @@
+class MathTools {
+    // Test de récursivité : pile JVM
+    int factorielle(int n) {
+        if (n <= 1) {
+            return 1;
+        } else {
+            return n * factorielle(n - 1);
+        }
+    }
+
+    // convfloat
+    float average(int a, int b) {
+        return (a + b) / 2.0;
+    }
+}
+
+class Animal {
+    protected int legs = 0;
+    
+    void setLegs(int n) {
+        this.legs = n;
+    }
+
+    int getLegs() {
+        return this.legs;
+    }
+
+    void speak() {
+        println("...silence...");
+    }
+}
+
+class Dog extends Animal {
+    protected boolean happy;
+
+    void setHappy(boolean h) {
+        this.happy = h;
+    }
+
+    // Polym
+    void speak() {
+        if (this.happy) {
+            println("Wouf! (Joyeux)");
+        } else {
+            println("Grrr! (Pas content)");
+        }
+    }
+    
+    void fetch() {
+        println("Le chien rapporte la balle.");
+    }
+}
+
+class Bird extends Animal {
+    void speak() {
+        println("Cui Cui!");
+    }
+}
+
+// Main
+{
+    // Decl
+    MathTools math = new MathTools();
+    Animal a1 = new Animal();
+    Animal polyDog = new Dog(); // Type statique Animal, dynamique Dog
+    Bird b = new Bird();
+    Dog d = null;
+    
+    int x = 5;
+    float res;
+    
+    // Tests sansObjet
+    println("Tests Basiques : ");
+    if (x > 0 && x < 10) {
+        println("Condition ET OK");
+    }
+    
+    // Appel méthode récursive (Test pile)
+    println("Factorielle de 5 = ", math.factorielle(5)); // Doit afficher 120
+    
+    // Appel méthode avec conversion float
+    res = math.average(10, 21);
+    println("Moyenne 10 et 21 = ", res); // Doit afficher 15.5
+
+    // Test avecObjet
+    println("");
+    println("Objets et Polymorphisme");
+    
+    a1.setLegs(4);
+    println("Animal 1 a ", a1.getLegs(), " pattes.");
+    a1.speak(); // "...silence..."
+
+    // cast
+    if (polyDog instanceof Dog) {
+       d = (Dog)(polyDog);
+       d.setHappy(true);
+       d.setLegs(4);
+    }
+    
+    // appeler speak() de Dog, pas de Animal
+    print("polyDog dit : ");
+    polyDog.speak(); 
+
+    b.speak();
+
+    // instanceof et cast
+    println("");
+    println("Instanceof et Cast");
+
+    // Cas Vrai
+    if (polyDog instanceof Dog) {
+        println("[OK] polyDog est un Dog.");
+        d = (Dog)(polyDog);
+        d.fetch(); // Méthode spécifique
+    } else {
+        println("[KO] Erreur instanceof.");
+    }
+
+    // Cas Faux
+    if (a1 instanceof Bird) {
+        println("[KO] Erreur : a1 n'est pas un oiseau.");
+    } else {
+        println("[OK] a1 n'est pas un oiseau.");
+    }
+
+    // Cas Null
+    d = null;
+    if (d instanceof Dog) {
+        println("[KO] Erreur : null est instance de Dog.");
+    } else {
+        println("[OK] null n'est pas instance de Dog.");
+    }
+
+    // Op
+    println("");
+    println("Opérateurs");
+    if ( ! (false) ) {
+        println("Négation OK");
+    }
+    
+    println("");
+    println("FIN DU TEST");
+}

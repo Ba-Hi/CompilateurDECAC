@@ -1,0 +1,8 @@
+// Description :
+//    tests de programme incorrect lexicalement (chaine non terminee)
+//
+// Resultats :
+//    Erreur syntaxique
+//    Ligne 8 : token recognition error at: '"chaine pas finie\n'
+
+"chaine pas finie

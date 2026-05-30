@@ -1,0 +1,97 @@
+package fr.ensimag.deca.tree;
+
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.ImmediateString;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
+
+
+import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
+
+
+import java.io.PrintStream;
+
+
+
+/**
+ * String literal
+ *
+ * @author gl42
+ * @date 01/01/2026
+ */
+public class StringLiteral extends AbstractStringLiteral {
+
+    private static final Logger LOG = Logger.getLogger(StringLiteral.class);
+
+    @Override
+    public String getValue() {
+        return value;
+    }
+
+    private String value;
+
+    public StringLiteral(String value) {
+        Validate.notNull(value);
+        this.value = value;
+    }
+
+    @Override
+    public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
+            ClassDefinition currentClass) throws ContextualError {
+            Type type = compiler.environmentType.STRING;
+            setType(type);
+            return type;
+    }
+
+    @Override
+    protected void codeGenPrint(DecacCompiler compiler) {
+        String rawValue = value;
+        if (rawValue.startsWith("\"") && rawValue.endsWith("\"")) {
+            rawValue = rawValue.substring(1, rawValue.length() - 1);
+        }
+        compiler.addInstruction(new WSTR(new ImmediateString(rawValue)));
+    }
+
+    @Override
+    public void decompile(IndentPrintStream s) {
+        s.print(value);
+    }
+
+    @Override
+    protected void iterChildren(TreeFunction f) {
+        // leaf node => nothing to do
+    }
+
+    @Override
+    protected void prettyPrintChildren(PrintStream s, String prefix) {
+        // leaf node => nothing to do
+    }
+    
+    @Override
+    String prettyPrintNode() {
+        return "StringLiteral (" + value + ")";
+    }
+
+    @Override
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister target) {
+        throw new UnsupportedOperationException(
+            "StringLiteral n'est pas une expression évaluable en registre (utiliser codeGenPrint)."
+        );
+    }
+
+    @Override
+    protected void codeGenByteExpr(DecacCompiler compiler) {
+        String raw = value;
+        if (raw.startsWith("\"") && raw.endsWith("\"")) {
+            raw = raw.substring(1, raw.length() - 1);
+        }
+        compiler.getByteManager().emitLDC(raw);
+    }
+
+}
